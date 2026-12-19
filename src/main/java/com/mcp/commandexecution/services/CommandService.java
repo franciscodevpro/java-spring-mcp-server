@@ -1,14 +1,11 @@
-package com.mcp.example.demo.services;
+package com.mcp.commandexecution.services;
 
-import org.springframework.ai.mcp.annotation.McpResource;
-import org.springframework.ai.mcp.annotation.McpTool;
-import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.mcp.example.demo.dtos.CommandsDto;
-import com.mcp.example.demo.dtos.MessageRecord;
-import com.mcp.example.demo.repositories.CommandsRepository;
+import com.mcp.commandexecution.dtos.CommandsDto;
+import com.mcp.commandexecution.dtos.MessageRecord;
+import com.mcp.commandexecution.repositories.CommandsRepository;
 
 import tools.jackson.databind.ObjectMapper;
 

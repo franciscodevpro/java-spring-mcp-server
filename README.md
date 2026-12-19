@@ -1,2 +1,3 @@
-# java-spring-mcp-server
-A Java and Spring Framework MCP server project
+# Command Execution MCP Server
+
+A Java and Spring MCP server for executing commands.

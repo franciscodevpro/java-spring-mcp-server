@@ -1,4 +1,4 @@
-package com.mcp.example.demo.services;
+package com.mcp.commandexecution.services;
 
 import org.springframework.stereotype.Component;
 

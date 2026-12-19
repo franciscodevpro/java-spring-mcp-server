@@ -1,4 +1,4 @@
-package com.mcp.example.demo.presentation;
+package com.mcp.commandexecution.presentation;
 
 import org.springframework.ai.mcp.annotation.McpResource;
 import org.springframework.ai.mcp.annotation.McpTool;
@@ -6,12 +6,8 @@ import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import com.mcp.example.demo.dtos.CommandsDto;
-import com.mcp.example.demo.dtos.MessageRecord;
-import com.mcp.example.demo.repositories.CommandsRepository;
-import com.mcp.example.demo.services.CommandService;
-
-import tools.jackson.databind.ObjectMapper;
+import com.mcp.commandexecution.dtos.MessageRecord;
+import com.mcp.commandexecution.services.CommandService;
 
 @Component
 public class CommandMCP {

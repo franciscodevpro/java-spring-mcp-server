@@ -9,11 +9,11 @@
 		<version>4.2.0</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.mcp.example</groupId>
-	<artifactId>demo</artifactId>
+	<groupId>com.mcp.commandexecution</groupId>
+	<artifactId>command-execution-mcp-server</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name />
-	<description />
+	<name>Command Execution MCP Server</name>
+	<description>A Java and Spring MCP server for executing commands.</description>
 	<url />
 	<licenses>
 		<license />

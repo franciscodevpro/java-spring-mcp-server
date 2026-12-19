@@ -1,9 +1,9 @@
-package com.mcp.example.demo.repositories;
+package com.mcp.commandexecution.repositories;
 
 import org.springframework.stereotype.Component;
 
-import com.mcp.example.demo.dtos.CommandTypesDto;
-import com.mcp.example.demo.dtos.CommandsDto;
+import com.mcp.commandexecution.dtos.CommandTypesDto;
+import com.mcp.commandexecution.dtos.CommandsDto;
 
 @Component
 public class CommandsRepository {

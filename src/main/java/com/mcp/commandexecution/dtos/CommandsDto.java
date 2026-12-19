@@ -1,4 +1,4 @@
-package com.mcp.example.demo.dtos;
+package com.mcp.commandexecution.dtos;
 
 public class CommandsDto {
     int commandTypeId;

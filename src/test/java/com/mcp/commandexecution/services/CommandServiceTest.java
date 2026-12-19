@@ -3,6 +3,7 @@ package com.mcp.commandexecution.services;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -42,6 +43,17 @@ class CommandServiceTest {
         assertTrue(result.contains("\"id\":7"));
         assertTrue(result.contains("\"description\":\"Deploy\""));
         assertTrue(result.contains("\"commandType\":\"deploy-app\""));
+        verify(commandTypesRepository).findAllCommandTypes();
+    }
+
+    @Test
+    void getCommandTypesToExecuteReturnsErrorWhenRepositoryThrowsException() {
+        doThrow(new RuntimeException("Repository unavailable"))
+                .when(commandTypesRepository).findAllCommandTypes();
+
+        String result = commandService.getCommandTypesToExecute();
+
+        assertEquals("Error retrieving command types", result);
         verify(commandTypesRepository).findAllCommandTypes();
     }
 

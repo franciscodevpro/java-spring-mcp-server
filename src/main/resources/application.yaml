@@ -1,6 +1,9 @@
 spring:
   application:
-    name: demo
+    name: command-execution-mcp-server
+
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/command_execution}
 
   ai:
     mcp:

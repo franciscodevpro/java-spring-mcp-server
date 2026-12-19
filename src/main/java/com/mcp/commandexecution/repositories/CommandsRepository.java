@@ -1,41 +1,30 @@
 package com.mcp.commandexecution.repositories;
 
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Repository;
 
 import com.mcp.commandexecution.dtos.CommandTypesDto;
 import com.mcp.commandexecution.dtos.CommandsDto;
 
-@Component
+@Repository
 public class CommandsRepository {
-    private java.util.List<CommandTypesDto> commandTypes;
-    private java.util.List<CommandsDto> commands;
+    private final CommandTypesMongoRepository commandTypesRepository;
+    private final CommandsMongoRepository commandsRepository;
 
-    public CommandsRepository() {
-        commandTypes = java.util.Arrays.asList(
-                new CommandTypesDto(1, "subir nova versão do sistema de autenticação", "subir sistema de autenticação"),
-                new CommandTypesDto(2, "Subir nova versão do sistema de perguntas e respostas",
-                        "Subir sistema de perguntas e respostas"),
-                new CommandTypesDto(3, "Subir nova versão do sistema de odontograma", "Subir sistema de odontograma"));
-
-        commands = java.util.Arrays.asList(
-                new CommandsDto(1, "Subir nova versão do sistema de autenticação", "Subir sistema de autenticação"),
-                new CommandsDto(2, "Subir nova versão do sistema de perguntas e respostas",
-                        "Subir sistema de perguntas e respostas"),
-                new CommandsDto(3, "Subir nova versão do sistema de odontograma", "Subir sistema de odontograma"));
+    public CommandsRepository(CommandTypesMongoRepository commandTypesRepository,
+            CommandsMongoRepository commandsRepository) {
+        this.commandTypesRepository = commandTypesRepository;
+        this.commandsRepository = commandsRepository;
     }
 
     public java.util.List<CommandTypesDto> findAllCommandTypes() {
-        return commandTypes;
+        return commandTypesRepository.findAll();
     }
 
     public java.util.List<CommandsDto> findAllCommands() {
-        return commands;
+        return commandsRepository.findAll();
     }
 
     public CommandsDto findCommandByTypeId(int commandTypeId) {
-        return commands.stream()
-                .filter(command -> command.getCommandTypeId() == commandTypeId)
-                .findFirst()
-                .orElse(null);
+        return commandsRepository.findFirstByCommandTypeId(commandTypeId).orElse(null);
     }
 }

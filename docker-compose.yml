@@ -1,8 +1,23 @@
 services:
+  mongodb:
+    image: mongo:8
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   app:
     image: maven:3.9-eclipse-temurin-25
     working_dir: /workspace
     command: mvn spring-boot:run
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/command_execution}
     ports:
       - "8080:8080"
     volumes:
@@ -11,3 +26,4 @@ services:
 
 volumes:
   maven-cache:
+  mongodb-data:

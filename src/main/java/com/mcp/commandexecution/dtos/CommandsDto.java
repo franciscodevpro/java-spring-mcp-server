@@ -11,9 +11,6 @@ public class CommandsDto {
     private String description;
     private String command;
 
-    public CommandsDto() {
-    }
-
     public CommandsDto(int commandTypeId, String description, String command) {
         this.commandTypeId = commandTypeId;
         this.description = description;

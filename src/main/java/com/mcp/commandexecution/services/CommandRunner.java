@@ -2,10 +2,12 @@ package com.mcp.commandexecution.services;
 
 import org.springframework.stereotype.Component;
 
+import com.mcp.commandexecution.dtos.MessageRecord;
+
 @Component
 public class CommandRunner {
-    public String execute(String command) {
-        return "Command executed: " + command;
+    public MessageRecord execute(String description, String command) {
+        return new MessageRecord("Command executed: " + description, "Command executed successfully.");
     }
 
 }

@@ -18,9 +18,10 @@ public class CommandsRepository {
                 new CommandTypesDto(3, "Subir nova versão do sistema de odontograma", "Subir sistema de odontograma"));
 
         commands = java.util.Arrays.asList(
-                new CommandsDto(1, "Subir nova versão do sistema de autenticação", "Command 1"),
-                new CommandsDto(2, "Subir nova versão do sistema de perguntas e respostas", "Command 2"),
-                new CommandsDto(3, "Subir nova versão do sistema de odontograma", "Command 3"));
+                new CommandsDto(1, "Subir nova versão do sistema de autenticação", "Subir sistema de autenticação"),
+                new CommandsDto(2, "Subir nova versão do sistema de perguntas e respostas",
+                        "Subir sistema de perguntas e respostas"),
+                new CommandsDto(3, "Subir nova versão do sistema de odontograma", "Subir sistema de odontograma"));
     }
 
     public java.util.List<CommandTypesDto> findAllCommandTypes() {

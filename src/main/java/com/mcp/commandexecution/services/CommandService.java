@@ -15,6 +15,9 @@ public class CommandService {
     @Autowired
     CommandsRepository commandTypesRepository;
 
+    @Autowired
+    CommandRunner commandRunner;
+
     public String getCommandTypesToExecute() {
         try {
             ObjectMapper objectMapper = new ObjectMapper();
@@ -28,9 +31,9 @@ public class CommandService {
     public MessageRecord executeCommand(int commandTypeId) {
         CommandsDto command = commandTypesRepository.findCommandByTypeId(commandTypeId);
         if (command != null) {
-            return new MessageRecord("Command executed", command.getDescription());
+            return commandRunner.execute(command.getDescription(), command.getCommand());
         }
-        return new MessageRecord("Command not found", "Description 1");
+        return new MessageRecord("Command not found", "The command with type ID " + commandTypeId + " does not exist.");
     }
 
 }

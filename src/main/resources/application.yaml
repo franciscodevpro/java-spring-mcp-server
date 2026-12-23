@@ -15,3 +15,15 @@ spring:
 
 server:
   port: 8080
+
+ssh:
+  host: ${SSH_HOST:}
+  port: ${SSH_PORT:22}
+  username: ${SSH_USERNAME:}
+  password: ${SSH_PASSWORD:}
+  private-key-path: ${SSH_PRIVATE_KEY_PATH:}
+  private-key-passphrase: ${SSH_PRIVATE_KEY_PASSPHRASE:}
+  known-hosts-path: ${SSH_KNOWN_HOSTS_PATH:}
+  strict-host-key-checking: ${SSH_STRICT_HOST_KEY_CHECKING:yes}
+  connect-timeout-ms: ${SSH_CONNECT_TIMEOUT_MS:10000}
+  command-timeout-ms: ${SSH_COMMAND_TIMEOUT_MS:30000}

@@ -109,6 +109,44 @@ Para executar os testes automatizados:
 mvn test
 ```
 
+## Configuração SSH (variáveis de ambiente)
+
+O serviço `SshCommandService` permite executar comandos remotos via SSH usando as variáveis de ambiente abaixo (também listadas em `.env.example` e repassadas no `docker-compose.yml`):
+
+| Variável                       | Obrigatória       | Padrão  | Descrição                                                     |
+| ------------------------------ | ----------------- | ------- | ------------------------------------------------------------- |
+| `SSH_HOST`                     | Sim               | —       | Endereço do servidor SSH                                      |
+| `SSH_PORT`                     | Não               | `22`    | Porta SSH                                                     |
+| `SSH_USERNAME`                 | Sim               | —       | Usuário para autenticação                                     |
+| `SSH_PASSWORD`                 | Se não usar chave | —       | Senha SSH                                                     |
+| `SSH_PRIVATE_KEY_PATH`         | Se não usar senha | —       | Caminho para a chave privada SSH                              |
+| `SSH_PRIVATE_KEY_PASSPHRASE`   | Não               | —       | Passphrase da chave privada                                   |
+| `SSH_KNOWN_HOSTS_PATH`         | Não               | —       | Caminho do arquivo `known_hosts`                              |
+| `SSH_STRICT_HOST_KEY_CHECKING` | Não               | `yes`   | Política de verificação de chave do host (`yes`, `no`, `ask`) |
+| `SSH_CONNECT_TIMEOUT_MS`       | Não               | `10000` | Timeout de conexão em milissegundos                           |
+| `SSH_COMMAND_TIMEOUT_MS`       | Não               | `30000` | Timeout de execução do comando em milissegundos               |
+
+A validação dessas variáveis ocorre apenas quando `SshCommandService.execute(...)` é chamado, permitindo que a aplicação e os testes iniciem sem conexão SSH configurada.
+
+## Configuração SSH (variáveis de ambiente)
+
+O serviço `SshCommandService` permite executar comandos remotos via SSH usando as variáveis de ambiente abaixo (também listadas em `.env.example` e repassadas no `docker-compose.yml`):
+
+| Variável                       | Obrigatória       | Padrão  | Descrição                                                     |
+| ------------------------------ | ----------------- | ------- | ------------------------------------------------------------- |
+| `SSH_HOST`                     | Sim               | —       | Endereço do servidor SSH                                      |
+| `SSH_PORT`                     | Não               | `22`    | Porta SSH                                                     |
+| `SSH_USERNAME`                 | Sim               | —       | Usuário para autenticação                                     |
+| `SSH_PASSWORD`                 | Se não usar chave | —       | Senha SSH                                                     |
+| `SSH_PRIVATE_KEY_PATH`         | Se não usar senha | —       | Caminho para a chave privada SSH                              |
+| `SSH_PRIVATE_KEY_PASSPHRASE`   | Não               | —       | Passphrase da chave privada                                   |
+| `SSH_KNOWN_HOSTS_PATH`         | Não               | —       | Caminho do arquivo `known_hosts`                              |
+| `SSH_STRICT_HOST_KEY_CHECKING` | Não               | `yes`   | Política de verificação de chave do host (`yes`, `no`, `ask`) |
+| `SSH_CONNECT_TIMEOUT_MS`       | Não               | `10000` | Timeout de conexão em milissegundos                           |
+| `SSH_COMMAND_TIMEOUT_MS`       | Não               | `30000` | Timeout de execução do comando em milissegundos               |
+
+A validação dessas variáveis ocorre apenas quando `SshCommandService.execute(...)` é chamado, permitindo que a aplicação e os testes iniciem sem conexão SSH configurada.
+
 ## Configuração da conexão
 
 A URI é configurada pela variável de ambiente `MONGODB_URI` (por exemplo, `mongodb://localhost:27017/command_execution`). Ela aceita as opções padrão do driver MongoDB, incluindo autenticação e parâmetros TLS.
@@ -125,15 +163,39 @@ No prompt do `mongosh`, execute:
 
 ```javascript
 db.command_types.insertMany([
-  { id: 1, description: "Subir nova versão do sistema de autenticação", commandType: "subir sistema de autenticação" },
-  { id: 2, description: "Subir nova versão do sistema de perguntas e respostas", commandType: "Subir sistema de perguntas e respostas" },
-  { id: 3, description: "Subir nova versão do sistema de odontograma", commandType: "Subir sistema de odontograma" }
+  {
+    id: 1,
+    description: "Subir nova versão do sistema de autenticação",
+    commandType: "subir sistema de autenticação",
+  },
+  {
+    id: 2,
+    description: "Subir nova versão do sistema de perguntas e respostas",
+    commandType: "Subir sistema de perguntas e respostas",
+  },
+  {
+    id: 3,
+    description: "Subir nova versão do sistema de odontograma",
+    commandType: "Subir sistema de odontograma",
+  },
 ]);
 
 db.commands.insertMany([
-  { commandTypeId: 1, description: "Subir nova versão do sistema de autenticação", command: "Subir sistema de autenticação" },
-  { commandTypeId: 2, description: "Subir nova versão do sistema de perguntas e respostas", command: "Subir sistema de perguntas e respostas" },
-  { commandTypeId: 3, description: "Subir nova versão do sistema de odontograma", command: "Subir sistema de odontograma" }
+  {
+    commandTypeId: 1,
+    description: "Subir nova versão do sistema de autenticação",
+    command: "Subir sistema de autenticação",
+  },
+  {
+    commandTypeId: 2,
+    description: "Subir nova versão do sistema de perguntas e respostas",
+    command: "Subir sistema de perguntas e respostas",
+  },
+  {
+    commandTypeId: 3,
+    description: "Subir nova versão do sistema de odontograma",
+    command: "Subir sistema de odontograma",
+  },
 ]);
 ```
 
